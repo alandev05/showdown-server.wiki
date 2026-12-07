@@ -76,12 +76,12 @@ classDiagram
   Match "*" --> "2" Bot : botA and botB
 ```
 
-| Relationship | Kind | Stored as | Meets |
-| --- | --- | --- | --- |
-| Player owns bots | One to many | `Bot.owner`, the player's id | **M3**, the one-to-many the rubric counts |
-| Tournament entries | Many to many | `Tournament.entries`, an array of bot ids | **M4**, the many-to-many the rubric counts |
-| Player and Organizer extend User | Inheritance (Mongoose discriminators) | `User.role` | **M2**, two user models, each with its own field |
-| Organizer runs tournaments | One to many | `Tournament.organizer` | Needed by the Organizer dashboard (U4) |
-| Tournament holds matches | One to many, embedded | `Tournament.matches` | Needed for standings, and for each bot's place in its tournaments (D2) |
-| Tournament holds results | One to many, embedded | `Tournament.results` | Final standings, kept even if a bot is deleted later |
-| User stars repo | One to many, embedded | `User.starred`, keyed by the GitHub repo id | Bookmarking (E1), profile groups (P6, P7) |
+| Relationship | Kind | Stored as |
+| --- | --- | --- |
+| Player owns bots | One to many | `Bot.owner`, the player's id |
+| Tournament entries | Many to many | `Tournament.entries`, an array of bot ids |
+| Player and Organizer extend User | Inheritance (Mongoose discriminators) | `User.role` |
+| Organizer runs tournaments | One to many | `Tournament.organizer` |
+| Tournament holds matches | One to many, embedded | `Tournament.matches` |
+| Tournament holds results | One to many, embedded | `Tournament.results` |
+| User stars repo | One to many, embedded | `User.starred`, keyed by the GitHub repo id |
